@@ -122,11 +122,11 @@ class WifiDeviceConnector(context: Context) {
         val adapter = btMgr?.adapter
         val scanner = adapter?.bluetoothLeScanner
         if (adapter == null || !adapter.isEnabled || scanner == null) {
-            _bleState.value = BleConnectState.Failed("请先开启蓝牙")
+            _bleState.value = BleConnectState.Failed("Please turn on Bluetooth first.")
             return
         }
         if (!wifiManager.isWifiEnabled) {
-            _bleState.value = BleConnectState.Failed("请先开启 Wi-Fi")
+            _bleState.value = BleConnectState.Failed("Please turn on Wi-Fi first.")
             return
         }
 
@@ -146,7 +146,7 @@ class WifiDeviceConnector(context: Context) {
 
             override fun onScanFailed(errorCode: Int) {
                 if (!wifiConnectTriggered) {
-                    _bleState.value = BleConnectState.Failed("蓝牙扫描失败 (code=$errorCode)")
+                    _bleState.value = BleConnectState.Failed("Bluetooth scan failed (code $errorCode)")
                 }
             }
         }
@@ -154,7 +154,7 @@ class WifiDeviceConnector(context: Context) {
         try {
             scanner.startScan(scanCb)
         } catch (e: Exception) {
-            _bleState.value = BleConnectState.Failed("蓝牙扫描权限不足或异常: ${e.message}")
+            _bleState.value = BleConnectState.Failed("Bluetooth scan permission missing or error: ${e.message}")
         }
     }
 
@@ -214,7 +214,7 @@ class WifiDeviceConnector(context: Context) {
                 }
 
                 override fun onUnavailable() {
-                    _bleState.value = BleConnectState.Failed("用户取消或 Wi-Fi 连接超时 ($ssid)")
+                    _bleState.value = BleConnectState.Failed("Cancelled or Wi-Fi connection timed out ($ssid)")
                 }
 
                 override fun onLost(network: Network) {
@@ -229,7 +229,7 @@ class WifiDeviceConnector(context: Context) {
             try {
                 connectivityManager.requestNetwork(request, cb)
             } catch (e: Exception) {
-                _bleState.value = BleConnectState.Failed("请求连接 Wi-Fi 失败: ${e.message}")
+                _bleState.value = BleConnectState.Failed("Failed to request a Wi-Fi connection: ${e.message}")
             }
         } else {
             @Suppress("DEPRECATION")
@@ -237,7 +237,7 @@ class WifiDeviceConnector(context: Context) {
             if (ok) {
                 _bleState.value = BleConnectState.Connected(ssid)
             } else {
-                _bleState.value = BleConnectState.Failed("无法连接开放热点 $ssid，请到系统设置手动连接")
+                _bleState.value = BleConnectState.Failed("Could not join open hotspot $ssid. Connect manually in system settings.")
             }
         }
     }

@@ -68,7 +68,7 @@ class CameraActivity : AppCompatActivity() {
         ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (!granted) {
-            Toast.makeText(this, "需要存储权限以保存照片或视频", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Storage permission is required to save photos or videos.", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -149,14 +149,14 @@ class CameraActivity : AppCompatActivity() {
         binding.btnMirror.setOnClickListener {
             val next = !binding.otoscopeSurface.mirrorHorizontal
             binding.otoscopeSurface.mirrorHorizontal = next
-            binding.btnMirror.text = if (next) "左耳(镜像)" else "右耳"
+            binding.btnMirror.text = if (next) "Left ear (mirrored)" else "Right ear"
             scheduleHudAutoHide()
         }
 
         binding.btnGyro.setOnClickListener {
             gyroEnabled = !gyroEnabled
             if (!gyroEnabled) gyro.reset()
-            binding.btnGyro.text = if (gyroEnabled) "陀螺仪 开" else "陀螺仪 关"
+            binding.btnGyro.text = if (gyroEnabled) "Gyro: On" else "Gyro: Off"
             binding.btnGyro.setTextColor(
                 ContextCompat.getColor(
                     this,
@@ -169,14 +169,14 @@ class CameraActivity : AppCompatActivity() {
         binding.btnRotate90.setOnClickListener {
             manualDeg = (manualDeg + 90f) % 360f
             binding.otoscopeSurface.manualRotationDeg = manualDeg
-            binding.btnRotate90.text = "旋转 ${manualDeg.toInt()}°"
+            binding.btnRotate90.text = "Rotate ${manualDeg.toInt()}°"
             scheduleHudAutoHide()
         }
 
         binding.btnShape.setOnClickListener {
             val next = !binding.otoscopeSurface.circularMaskEnabled
             binding.otoscopeSurface.circularMaskEnabled = next
-            binding.btnShape.text = if (next) "圆形镜" else "原始画面"
+            binding.btnShape.text = if (next) "Round view" else "Full view"
             binding.btnShape.setTextColor(
                 ContextCompat.getColor(
                     this,
@@ -253,7 +253,7 @@ class CameraActivity : AppCompatActivity() {
                 val dim = if (w > 0 && h > 0) "${w}×${h}" else "--"
                 val bat = if (latestBatteryPct >= 0) " · ${latestBatteryPct}%" else ""
                 binding.tvStreamPill.text =
-                    if (s.receiving) "$transportLabel · $dim · ${s.fps} fps$bat" else "等待画面$bat"
+                    if (s.receiving) "$transportLabel · $dim · ${s.fps} fps$bat" else "Waiting for video$bat"
             }
         }
 
@@ -287,7 +287,7 @@ class CameraActivity : AppCompatActivity() {
     private fun capturePhoto() {
         val snap = binding.otoscopeSurface.renderCurrentFrameBitmap()
         if (snap == null) {
-            Toast.makeText(this, "当前暂无可保存画面", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "No frame available to save yet.", Toast.LENGTH_SHORT).show()
             return
         }
         lifecycleScope.launch {
@@ -296,9 +296,9 @@ class CameraActivity : AppCompatActivity() {
             }
             snap.recycle()
             if (uri != null) {
-                Toast.makeText(this@CameraActivity, "照片已保存至相册", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@CameraActivity, "Photo saved to gallery.", Toast.LENGTH_SHORT).show()
             } else {
-                Toast.makeText(this@CameraActivity, "保存照片失败", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@CameraActivity, "Failed to save photo.", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -320,7 +320,7 @@ class CameraActivity : AppCompatActivity() {
             }
         }
         if (recorder.start(targetW, targetH)) {
-            binding.btnRecord.text = "停止"
+            binding.btnRecord.text = "Stop"
             binding.btnRecord.setTextColor(ContextCompat.getColor(this, R.color.red_rec))
             binding.tvRecBadge.visibility = View.VISIBLE
             val startMs = System.currentTimeMillis()
@@ -334,7 +334,7 @@ class CameraActivity : AppCompatActivity() {
                 }
             }
         } else {
-            Toast.makeText(this, "无法初始化录像编码器", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Could not start the video recorder.", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -342,13 +342,13 @@ class CameraActivity : AppCompatActivity() {
         if (!recorder.isRecording) return
         recTimerJob?.cancel()
         recTimerJob = null
-        binding.btnRecord.text = "录像"
+        binding.btnRecord.text = "Record"
         binding.btnRecord.setTextColor(ContextCompat.getColor(this, R.color.text_primary))
         binding.tvRecBadge.visibility = View.GONE
         lifecycleScope.launch {
             val uri = withContext(Dispatchers.IO) { recorder.stop() }
             if (uri != null) {
-                Toast.makeText(this@CameraActivity, "录像已保存至相册", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@CameraActivity, "Record已保存至相册", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -369,9 +369,9 @@ class CameraActivity : AppCompatActivity() {
             }
             if (ok) {
                 ledLevel = nextLevel
-                binding.btnLed.text = "补光 ${nextLevel}%"
+                binding.btnLed.text = "Light ${nextLevel}%"
             } else {
-                Toast.makeText(this@CameraActivity, "当前硬件未响应补光控制", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@CameraActivity, "The device did not respond to the light control.", Toast.LENGTH_SHORT).show()
             }
         }
     }

@@ -1,3 +1,5 @@
+# This is a english localisation of https://github.com/danbao/airlook-lite
+
 # AirLook Lite
 
 开源、无广告、纯 Kotlin 实现的 Wi-Fi 可视采耳勺 Android 客户端。零第三方原生 `.so` 依赖，R8 压缩后 Release APK 约 `1.7 MB`。

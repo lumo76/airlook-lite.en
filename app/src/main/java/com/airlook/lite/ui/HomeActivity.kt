@@ -55,7 +55,7 @@ class HomeActivity : AppCompatActivity() {
         if (allGranted) {
             connector.startBleDiscovery()
         } else {
-            Toast.makeText(this, "需要蓝牙/定位权限以自动发现设备", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Bluetooth / location permission is required to discover devices automatically.", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -119,11 +119,11 @@ class HomeActivity : AppCompatActivity() {
 
         binding.btnBleConnect.setOnClickListener {
             if (!connector.isBluetoothEnabled()) {
-                Toast.makeText(this, "请先打开系统蓝牙", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Please turn on Bluetooth first.", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             if (!connector.isWifiEnabled()) {
-                Toast.makeText(this, "请先打开系统 Wi-Fi", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Please turn on Wi-Fi first.", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             val missing = requiredBlePermissions().filter {
@@ -173,16 +173,16 @@ class HomeActivity : AppCompatActivity() {
                         binding.btnBleConnect.text = getString(R.string.btn_ble_connect)
                     }
                     BleConnectState.Scanning -> {
-                        binding.btnBleConnect.text = "扫描中..."
-                        binding.tvSubStatus.text = "正在扫描耳勺 BLE 广播，请确保设备已开机..."
+                        binding.btnBleConnect.text = "Scanning..."
+                        binding.tvSubStatus.text = "Scanning for BLE broadcasts... Make sure the device is powered on."
                     }
                     is BleConnectState.ConnectingWifi -> {
-                        binding.btnBleConnect.text = "正在配网..."
-                        binding.tvSubStatus.text = "已发现 ${state.ssid}，正在请求加入热点..."
+                        binding.btnBleConnect.text = "Connecting to Wi-Fi..."
+                        binding.tvSubStatus.text = "Found ${state.ssid}. Joining the hotspot..."
                     }
                     is BleConnectState.Connected -> {
-                        binding.btnBleConnect.text = "已配网"
-                        binding.tvSubStatus.text = "已接入 ${state.ssid}，正在握手读取设备状态..."
+                        binding.btnBleConnect.text = "Wi-Fi connected"
+                        binding.tvSubStatus.text = "Connected to ${state.ssid}. Reading device status..."
                     }
                     is BleConnectState.Failed -> {
                         binding.btnBleConnect.text = getString(R.string.btn_ble_connect)
@@ -238,24 +238,24 @@ class HomeActivity : AppCompatActivity() {
             ColorStateList.valueOf(ContextCompat.getColor(this, R.color.green_ok))
         binding.tvConnectionStatus.text = getString(R.string.status_connected)
         binding.tvConnectionStatus.setTextColor(ContextCompat.getColor(this, R.color.green_ok))
-        binding.tvSubStatus.text = "通信正常 · 无广告直连模式"
+        binding.tvSubStatus.text = "Connected · Direct, ad-free mode"
 
         val ssid = connector.currentWifiSsid()
         val model = boardInfo?.model ?: boardInfo?.ssidHead ?: "AIR-look"
         binding.tvDeviceModel.text = if (ssid != null) "$model ($ssid)" else model
 
         binding.tvBatteryInfo.text = when {
-            battery.isFull -> "已充满"
-            battery.isCharging -> "充电中"
+            battery.isFull -> "Fully charged"
+            battery.isCharging -> "Charging"
             battery.percent >= 0 -> {
                 val mins = CameraProtocol.estimateBatteryMinutes(battery.percent, boardInfo?.model)
-                "${battery.percent}% · 约 ${mins} 分钟"
+                "${battery.percent}% · about ${mins} min"
             }
-            else -> "在线"
+            else -> "Online"
         }
 
-        val verText = if (firmwareVersion > 0) " · 固件 $firmwareVersion" else ""
-        binding.tvFirmwareInfo.text = "目标: ${currentTargetIp()}$verText"
+        val verText = if (firmwareVersion > 0) " · Firmware $firmwareVersion" else ""
+        binding.tvFirmwareInfo.text = "Target: ${currentTargetIp()}$verText"
 
         binding.btnStartPreview.isEnabled = true
         binding.btnStartPreview.alpha = 1.0f
@@ -267,7 +267,7 @@ class HomeActivity : AppCompatActivity() {
         binding.tvConnectionStatus.text = getString(R.string.status_disconnected)
         binding.tvConnectionStatus.setTextColor(ContextCompat.getColor(this, R.color.amber_warn))
         if (connector.bleState.value is BleConnectState.Idle) {
-            binding.tvSubStatus.text = "请开启耳勺电源，通过蓝牙快连或在系统 Wi-Fi 中连接耳勺热点"
+            binding.tvSubStatus.text = "Turn on the device, then use Bluetooth quick connect or join the device hotspot in Wi-Fi settings."
         }
         binding.tvDeviceModel.text = connector.currentWifiSsid() ?: "— —"
         binding.tvBatteryInfo.text = "— —"
@@ -279,7 +279,7 @@ class HomeActivity : AppCompatActivity() {
 
     private fun updateTargetFooter() {
         binding.tvFirmwareInfo.text =
-            "目标地址: ${currentTargetIp()} · 协议: UDP 50000 / 8032 / TCP 7060"
+            "Target: ${currentTargetIp()} · Protocol: UDP 50000 / 8032 / TCP 7060"
     }
 
     private fun currentTargetIp(): String {
@@ -293,23 +293,23 @@ class HomeActivity : AppCompatActivity() {
             setPadding(48, 32, 48, 24)
         }
         AlertDialog.Builder(this)
-            .setTitle("设备 IP 与协议诊断")
-            .setMessage("默认耳勺网关为 192.168.0.10，若使用其它兼容硬件可在此修改：")
+            .setTitle("Device IP & protocol diagnostics")
+            .setMessage("The default device gateway is 192.168.0.10. Change it here if you use other compatible hardware:")
             .setView(input)
-            .setPositiveButton("保存") { _, _ ->
+            .setPositiveButton("Save") { _, _ ->
                 val ip = input.text.toString().trim().ifEmpty { CameraProtocol.DEFAULT_IP }
                 prefs.edit().putString("camera_ip", ip).apply()
                 boardInfo = null
                 firmwareVersion = 0
                 updateTargetFooter()
             }
-            .setNeutralButton("恢复默认") { _, _ ->
+            .setNeutralButton("Reset to default") { _, _ ->
                 prefs.edit().putString("camera_ip", CameraProtocol.DEFAULT_IP).apply()
                 boardInfo = null
                 firmwareVersion = 0
                 updateTargetFooter()
             }
-            .setNegativeButton("取消", null)
+            .setNegativeButton("Cancel", null)
             .show()
     }
 

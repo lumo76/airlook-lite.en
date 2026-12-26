@@ -33,7 +33,7 @@
         android:layout_gravity="top|end"
         android:layout_margin="4dp"
         android:background="@drawable/bg_hud_pill"
-        android:contentDescription="删除"
+        android:contentDescription="Delete"
         android:padding="5dp"
         android:scaleType="centerInside"
         android:src="@drawable/ic_delete" />

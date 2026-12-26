@@ -32,7 +32,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="正在连接耳勺视频流 (UDP 8032 / TCP 7060)..."
+            android:text="Connecting to video stream (UDP 8032 / TCP 7060)..."
             android:textColor="@color/text_primary"
             android:textSize="13sp" />
     </LinearLayout>
@@ -53,7 +53,7 @@
             android:layout_width="42dp"
             android:layout_height="42dp"
             android:background="@drawable/bg_hud_pill"
-            android:contentDescription="返回"
+            android:contentDescription="Back"
             android:src="@drawable/ic_back" />
 
         <TextView
@@ -68,7 +68,7 @@
             android:maxLines="1"
             android:paddingHorizontal="12dp"
             android:paddingVertical="8dp"
-            android:text="等待画面 · -- fps"
+            android:text="Waiting for video · -- fps"
             android:textColor="@color/text_primary"
             android:textSize="12sp" />
 
@@ -77,7 +77,7 @@
             android:layout_width="42dp"
             android:layout_height="42dp"
             android:background="@drawable/bg_hud_pill"
-            android:contentDescription="锁定界面"
+            android:contentDescription="Lock controls"
             android:src="@drawable/ic_unlock" />
     </LinearLayout>
 
@@ -126,7 +126,7 @@
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:paddingHorizontal="4dp"
-                android:text="右耳"
+                android:text="Right ear"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp" />
 
@@ -139,7 +139,7 @@
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:paddingHorizontal="4dp"
-                android:text="陀螺仪 开"
+                android:text="Gyro: On"
                 android:textColor="@color/cyan_primary"
                 android:textSize="12sp" />
 
@@ -152,7 +152,7 @@
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:paddingHorizontal="4dp"
-                android:text="旋转 0°"
+                android:text="Rotate 0°"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp" />
 
@@ -165,7 +165,7 @@
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:paddingHorizontal="4dp"
-                android:text="原始画面"
+                android:text="Full view"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -185,7 +185,7 @@
                 android:layout_height="46dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:text="补光"
+                android:text="Light"
                 android:textColor="@color/text_primary"
                 android:textSize="13sp"
                 app:cornerRadius="14dp"
@@ -197,7 +197,7 @@
                 android:layout_height="46dp"
                 android:layout_marginHorizontal="6dp"
                 android:layout_weight="1.2"
-                android:text="拍照"
+                android:text="Photo"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 app:backgroundTint="@color/cyan_primary"
@@ -210,7 +210,7 @@
                 android:layout_height="46dp"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                android:text="录像"
+                android:text="Record"
                 android:textColor="@color/text_primary"
                 android:textSize="13sp"
                 app:cornerRadius="14dp"

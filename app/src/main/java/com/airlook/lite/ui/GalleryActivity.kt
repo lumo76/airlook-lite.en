@@ -87,9 +87,9 @@ class GalleryActivity : AppCompatActivity() {
 
     private fun confirmDelete(item: LocalMediaItem) {
         AlertDialog.Builder(this)
-            .setTitle("删除文件")
-            .setMessage("确认删除 ${item.name}？")
-            .setPositiveButton("删除") { _, _ ->
+            .setTitle("Delete file")
+            .setMessage("Delete ${item.name}?")
+            .setPositiveButton("Delete") { _, _ ->
                 lifecycleScope.launch {
                     withContext(Dispatchers.IO) {
                         MediaSaver.deleteMediaItem(this@GalleryActivity, item)
@@ -97,7 +97,7 @@ class GalleryActivity : AppCompatActivity() {
                     reloadMedia()
                 }
             }
-            .setNegativeButton("取消", null)
+            .setNegativeButton("Cancel", null)
             .show()
     }
 
